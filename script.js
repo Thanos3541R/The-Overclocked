@@ -52,8 +52,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section[id]');
     const navLinkElements = document.querySelectorAll('.nav-link');
 
+    const sectionToNavMap = {
+        'home': '#home',
+        'project-overview': '#project-overview',
+        'need': '#project-overview',
+        'system': '#system',
+        'features': '#system',
+        'innovation': '#system',
+        'hardware': '#system',
+        'validation': '#validation',
+        'impact': '#validation',
+        'ethics': '#validation',
+        'roadmap': '#validation',
+        'team': '#team',
+        'design-thinking': '#design-thinking',
+        'projects': '#design-thinking',
+        'media': '#media'
+    };
+
     function updateActiveNav() {
-        const scrollY = window.scrollY + 200;
+        const scrollY = window.scrollY + 180;
+        let activeHref = null;
 
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
@@ -61,14 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const sectionId = section.getAttribute('id');
 
             if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                navLinkElements.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
+                activeHref = sectionToNavMap[sectionId] || `#${sectionId}`;
             }
         });
+
+        if (activeHref) {
+            const targetLink = document.querySelector(`.nav-link[href="${activeHref}"]`);
+            if (targetLink) {
+                navLinkElements.forEach(link => link.classList.remove('active'));
+                targetLink.classList.add('active');
+            }
+        }
     }
 
     window.addEventListener('scroll', updateActiveNav);
@@ -201,19 +223,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.add('active');
 
             const layer = btn.getAttribute('data-layer');
-            let visibleIndex = 0;
-
             pipelineCards.forEach(card => {
                 if (layer === 'all' || card.getAttribute('data-layer') === layer) {
                     card.classList.remove('hidden');
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(16px)';
-                    const delay = visibleIndex * 60;
-                    visibleIndex += 1;
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, delay);
+                    card.classList.add('revealed');
+                    card.style.opacity = '';
+                    card.style.transform = '';
                 } else {
                     card.classList.add('hidden');
                 }
@@ -255,6 +270,24 @@ document.addEventListener('DOMContentLoaded', () => {
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'translateY(0)';
             });
+        });
+    }
+
+    // ===== BACK TO TOP BUTTON =====
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        const updateBackToTop = () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        };
+        window.addEventListener('scroll', updateBackToTop);
+        updateBackToTop();
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
