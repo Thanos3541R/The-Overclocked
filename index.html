@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -118,17 +118,24 @@
           <p class="section-tag">How It Works</p><h2 class="section-title">Four-Layer, Ten-Stage Processing Pipeline</h2>
           <p class="section-subtitle">Our four-layer architecture processes camera and microphone data locally on edge hardware.</p>
         </div>
+        <div class="project-tabs reveal">
+          <button class="tab-btn active" data-layer="all">All (10)</button>
+          <button class="tab-btn" data-layer="l1">Layer 1: Capture</button>
+          <button class="tab-btn" data-layer="l2">Layer 2: Stabilization</button>
+          <button class="tab-btn" data-layer="l3">Layer 3: Biometrics &amp; Voice</button>
+          <button class="tab-btn" data-layer="l4">Layer 4: ML &amp; Safety</button>
+        </div>
         <div class="report-pipeline">
-          <article class="pipeline-card reveal"><span>01</span><h3>Image acquisition & illumination normalization</h3><p>Captures RGB or 940 nm NIR frames. Uses 8×8 YUV CLAHE, precomputed Gamma Look-Up Tables, and split-sunlight balancing for dark, bright, and unevenly lit cabins.</p></article>
-          <article class="pipeline-card reveal"><span>02</span><h3>Motion stabilization</h3><p>Uses Fourier phase correlation to estimate cabin/camera shifts in coordinate space, rejecting vibration without blurring the image.</p></article>
-          <article class="pipeline-card reveal"><span>03</span><h3>Face and eye tracking</h3><p>Uses MediaPipe 478-point Face Mesh, adaptive face-region zoom, an oscillation-gated 1-Euro filter, and solvePnP-based roll normalization.</p></article>
-          <article class="pipeline-card reveal"><span>04</span><h3>Pose and shock gating</h3><p>Uses head-pose limits and a software IMU shock gate to reduce the influence of potholes and sudden cabin motion.</p></article>
-          <article class="pipeline-card reveal"><span>05</span><h3>Visual biometric extraction</h3><p>Extracts 48 visual channels, including blink reopening velocity (v<sub>up</sub>), gaze-evoked nystagmus, binocular vergence, PERCLOS, postural sway, and rPPG.</p></article>
-          <article class="pipeline-card reveal"><span>06</span><h3>Anti-masking analysis</h3><p>Separates involuntary ocular responses (Section A) from voluntary cues such as brow lift, forced eye widening, and rigid staring (Section B), forming M<sub>mask</sub>.</p></article>
-          <article class="pipeline-card reveal"><span>07</span><h3>Lip-gated voice analysis (AV-VAD)</h3><p>Gated by dual-condition AV-VAD (<code>visual_speech_active &amp;&amp; voice_vad_active</code>), our pipeline computes real-time overlapping-frame jitter/shimmer proxies, HNR, and a spectral-centroid transition proxy—lightweight acoustic proxies rather than clinical LPC formant tracking—to reject unrelated cabin audio.</p></article>
-          <article class="pipeline-card reveal"><span>08</span><h3>Calibration and classification</h3><p>Uses a 30-second baseline calibrator with Drunk Ingress physiological bounds and a hybrid rule-based / HistGradientBoosting classifier with strict feature-schema validation (<code>strict_schema=True</code>).</p></article>
-          <article class="pipeline-card reveal"><span>09</span><h3>Sequential safety filter</h3><p>Uses an SPRT-inspired heuristic temporal evidence accumulator with leaky log-odds integration and <code>--evidence-interval</code> 0.5&nbsp;s update throttling, requiring sustained high-confidence evidence before latching a high-risk response.</p></article>
-          <article class="pipeline-card reveal"><span>10</span><h3>Cockpit dashboard, profiling &amp; HIL alert</h3><p>Renders our 3-mode Automotive Cockpit Dashboard (<code>dashboard</code> / <code>clean</code> / <code>debug</code> toggled via <code>[d]</code>) with unobstructed video, a right-hand telemetry sidebar, <code>ESP32: LIVE/OFF</code> status, per-stage <code>p50/p95/p99</code> latency profiling separating camera FPS from CPU pipeline FPS, and UART serial commands to an ESP32 active buzzer with simulated Crawl Mode.</p></article>
+          <article class="pipeline-card reveal" data-layer="l1"><span>01</span><h3>Image acquisition & illumination normalization</h3><p>Captures RGB or 940 nm NIR frames. Uses 8×8 YUV CLAHE, precomputed Gamma Look-Up Tables, and split-sunlight balancing for dark, bright, and unevenly lit cabins.</p></article>
+          <article class="pipeline-card reveal" data-layer="l2"><span>02</span><h3>Motion stabilization</h3><p>Uses Fourier phase correlation to estimate cabin/camera shifts in coordinate space, rejecting vibration without blurring the image.</p></article>
+          <article class="pipeline-card reveal" data-layer="l2"><span>03</span><h3>Face and eye tracking</h3><p>Uses MediaPipe 478-point Face Mesh, adaptive face-region zoom, an oscillation-gated 1-Euro filter, and solvePnP-based roll normalization.</p></article>
+          <article class="pipeline-card reveal" data-layer="l2"><span>04</span><h3>Pose and shock gating</h3><p>Uses head-pose limits and a software IMU shock gate to reduce the influence of potholes and sudden cabin motion.</p></article>
+          <article class="pipeline-card reveal" data-layer="l3"><span>05</span><h3>Visual biometric extraction</h3><p>Extracts 48 visual channels, including blink reopening velocity (v<sub>up</sub>), gaze-evoked nystagmus, binocular vergence, PERCLOS, postural sway, and rPPG.</p></article>
+          <article class="pipeline-card reveal" data-layer="l3"><span>06</span><h3>Anti-masking analysis</h3><p>Separates involuntary ocular responses (Section A) from voluntary cues such as brow lift, forced eye widening, and rigid staring (Section B), forming M<sub>mask</sub>.</p></article>
+          <article class="pipeline-card reveal" data-layer="l3"><span>07</span><h3>Lip-gated voice analysis (AV-VAD)</h3><p>Gated by dual-condition AV-VAD (<code>visual_speech_active &amp;&amp; voice_vad_active</code>), our pipeline computes real-time overlapping-frame jitter/shimmer proxies, HNR, and a spectral-centroid transition proxy—lightweight acoustic proxies rather than clinical LPC formant tracking—to reject unrelated cabin audio.</p></article>
+          <article class="pipeline-card reveal" data-layer="l4"><span>08</span><h3>Calibration and classification</h3><p>Uses a 30-second baseline calibrator with Drunk Ingress physiological bounds and a hybrid rule-based / HistGradientBoosting classifier with strict feature-schema validation (<code>strict_schema=True</code>).</p></article>
+          <article class="pipeline-card reveal" data-layer="l4"><span>09</span><h3>Sequential safety filter</h3><p>Uses an SPRT-inspired heuristic temporal evidence accumulator with leaky log-odds integration and <code>--evidence-interval</code> 0.5&nbsp;s update throttling, requiring sustained high-confidence evidence before latching a high-risk response.</p></article>
+          <article class="pipeline-card reveal" data-layer="l4"><span>10</span><h3>Cockpit dashboard, profiling &amp; HIL alert</h3><p>Renders our 3-mode Automotive Cockpit Dashboard (<code>dashboard</code> / <code>clean</code> / <code>debug</code> toggled via <code>[d]</code>) with unobstructed video, a right-hand telemetry sidebar, <code>ESP32: LIVE/OFF</code> status, per-stage <code>p50/p95/p99</code> latency profiling separating camera FPS from CPU pipeline FPS, and UART serial commands to an ESP32 active buzzer with simulated Crawl Mode.</p></article>
         </div>
         <div class="report-flow reveal"><span>RGB / 940 nm NIR Camera + Microphone</span><b>→</b><span>Preprocessing &amp; Tracking</span><b>→</b><span>48 Visual + 7 AV-VAD Vocal Channels</span><b>→</b><span>Classifier + SPRT-Inspired Filter</span><b>→</b><span>Cockpit Dashboard / ESP32 Buzzer</span></div>
       </div>

@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', handleParallax);
 
     // ===== PROJECT TAB FILTERING =====
-    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabButtons = document.querySelectorAll('.tab-btn[data-tab]');
     const allProjectItems = document.querySelectorAll('.project-item');
 
     tabButtons.forEach(btn => {
@@ -191,13 +191,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ===== SYSTEM 4-LAYER PIPELINE FILTERING =====
+    const layerButtons = document.querySelectorAll('.tab-btn[data-layer]');
+    const pipelineCards = document.querySelectorAll('.pipeline-card');
+
+    layerButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            layerButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const layer = btn.getAttribute('data-layer');
+            let visibleIndex = 0;
+
+            pipelineCards.forEach(card => {
+                if (layer === 'all' || card.getAttribute('data-layer') === layer) {
+                    card.classList.remove('hidden');
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(16px)';
+                    const delay = visibleIndex * 60;
+                    visibleIndex += 1;
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, delay);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+
     // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
-                const offsetTop = target.offsetTop - 80;
+                const offsetTop = target.offsetTop - 64;
                 window.scrollTo({
                     top: offsetTop,
                     behavior: 'smooth'
